@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Audífonos gamer">
+<title>Audífonos gamer</title>
+<defs>
+  <linearGradient id="brillo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="sombra" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#111A41" flood-opacity=".22"/></filter>
+</defs>
+<ellipse cx="200" cy="262" rx="135" ry="14" fill="#111A41" opacity=".08"/>
+<g filter="url(#sombra)">
+  <g transform="translate(200 150)">
+    <path d="M-96 30 V-10 C-96 -70 -54 -110 0 -110 C54 -110 96 -70 96 -10 V30" fill="none" stroke="#1F2733" stroke-width="20" stroke-linecap="round"/>
+    <path d="M-96 30 V-10 C-96 -70 -54 -110 0 -110" fill="none" stroke="#F0603F" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+    <rect x="-126" y="0" width="60" height="100" rx="28" fill="#2A3445"/>
+    <rect x="66" y="0" width="60" height="100" rx="28" fill="#2A3445"/>
+    <rect x="-116" y="14" width="40" height="72" rx="20" fill="#F0603F"/>
+    <rect x="76" y="14" width="40" height="72" rx="20" fill="#F0603F"/>
+    <path d="M-110 90 C-120 120 -70 130 -40 120" stroke="#1F2733" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g></g>
+</svg>
