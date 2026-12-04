@@ -1,0 +1,40 @@
+# Blueprint de Render para NexoCore: la API NestJS (api-01) y PostgreSQL (pg-tienda)
+# en la red privada de la región Virginia. Las claves se cargan en el panel de Render.
+databases:
+  - name: pg-tienda
+    databaseName: nexocore
+    user: nexocore
+    plan: free
+    region: virginia
+    # Lista de IP vacía: la base de datos no acepta conexiones desde Internet,
+    # solo desde la red privada de Render (URL interna).
+    ipAllowList: []
+
+services:
+  - type: web
+    name: nexocore-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    region: virginia
+    buildCommand: npm ci && npm run build
+    startCommand: node dist/main.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pg-tienda
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PROXY_SECRETO
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
