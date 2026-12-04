@@ -21,3 +21,6 @@ npm-debug.log*
 
 # Vercel
 .vercel
+
+# Configuración local de herramientas
+.claude/
