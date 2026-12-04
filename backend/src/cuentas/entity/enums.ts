@@ -1,0 +1,17 @@
+export enum Rol {
+  ADMINISTRADOR = 'ADMINISTRADOR',
+  VENDEDOR = 'VENDEDOR',
+  CLIENTE = 'CLIENTE',
+}
+
+export enum TipoVendedor {
+  PYME = 'PYME',
+  EMPRENDEDOR = 'EMPRENDEDOR',
+  MARCA_EXTERNA = 'MARCA_EXTERNA',
+}
+
+export enum EstadoVendedor {
+  PENDIENTE = 'PENDIENTE',
+  APROBADO = 'APROBADO',
+  RECHAZADO = 'RECHAZADO',
+}
