@@ -23,7 +23,8 @@ export class CatalogoService implements ICatalogo {
 
   async listarProductos(filtro: FiltroProductos): Promise<ProductoDisponible[]> {
     const productos = await this.productos.buscar(filtro);
-    return this.completar(productos.filter((p) => p.esPublicable()));
+    // Con ids (carrito e inventario) vuelven también los no publicables: el DTO los marca como no disponibles.
+    return this.completar(filtro.ids ? productos : productos.filter((p) => p.esPublicable()));
   }
 
   async obtenerDetalle(slug: string): Promise<ProductoDisponible> {

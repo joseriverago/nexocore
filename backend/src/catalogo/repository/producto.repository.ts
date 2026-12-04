@@ -42,8 +42,12 @@ export class ProductoRepository implements IProductoRepository {
   buscar(filtro: FiltroProductos): Promise<Producto[]> {
     const consulta = this.repositorio()
       .createQueryBuilder('p')
-      .innerJoinAndSelect('p.categoria', 'c')
-      .where('p.activo = true');
+      .innerJoinAndSelect('p.categoria', 'c');
+    // El listado público solo muestra productos activos. Con ids (carrito e inventario) también
+    // vuelven los inactivos, marcados como no disponibles, para avisar en vez de desaparecerlos.
+    if (!filtro.ids) {
+      consulta.where('p.activo = true');
+    }
 
     const texto = filtro.texto ? normalizar(filtro.texto) : '';
     if (texto) {

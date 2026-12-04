@@ -41,7 +41,7 @@ export class FiltroProductosDto {
   @IsBoolean()
   destacados?: boolean;
 
-  /** ids=uuid1,uuid2: para refrescar el carrito con los precios y el stock vigentes. */
+  /** ids=uuid1,uuid2: precios y stock vigentes para el carrito y nombres para el inventario. */
   @IsOptional()
   @Transform(({ value }) =>
     String(value)
@@ -50,7 +50,7 @@ export class FiltroProductosDto {
       .filter(esUuid),
   )
   @IsArray()
-  @ArrayMaxSize(50)
+  @ArrayMaxSize(200)
   ids?: string[];
 }
 
