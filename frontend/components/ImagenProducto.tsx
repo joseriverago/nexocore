@@ -1,5 +1,5 @@
 /**
- * Imagen de un producto. Las imágenes de la semilla son SVG propios en /public/productos;
+ * Imagen de un producto. Las fotos del catálogo son WebP locales en /public/productos;
  * los vendedores pueden indicar una URL https. Se usa <img> para aceptar ambos casos sin
  * configurar dominios remotos.
  */
