@@ -5,9 +5,12 @@ periféricos en Lima, junto con vendedores verificados, en una sola compra.
 
 | | |
 |---|---|
-| **Tienda pública** | _Se completa al desplegar en Vercel_ |
-| **API pública** | _Se completa al desplegar en Render_ |
+| **Tienda pública** | https://nexocore-eight.vercel.app |
+| **API pública** | https://nexocore-api.onrender.com (estado en `/health`) |
 | **Repositorio** | https://github.com/joseriverago/nexocore |
+
+La API usa el plan gratuito de Render: si pasa unos 15 minutos sin visitas, se apaga, y la primera página que
+se abra después puede tardar cerca de un minuto en cargar.
 
 ## Tecnologías
 
