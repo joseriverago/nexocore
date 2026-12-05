@@ -113,7 +113,12 @@ La API carga estas cuentas, cupones y productos al iniciar con la base vacía. S
 | Vendedor pendiente | `contacto@warigear.pe` | `Vendedor2026!` |
 
 - **Cupones:** `NEXO10` (10 %), `BIENVENIDA15` (15 %) y `CYBER2025` (vencido, para ver el aviso).
-- **Tarjeta de prueba de Stripe:** `4242 4242 4242 4242`, cualquier fecha futura y cualquier CVC.
+- **Tarjetas de prueba de Stripe:** cualquier fecha futura y cualquier CVC. En modo de prueba, Stripe solo acepta
+  sus números de prueba:
+  - Pago aprobado: `4242 4242 4242 4242` (Visa) o `5555 5555 5555 4444` (Mastercard).
+  - Pago rechazado: `4000 0000 0000 0002` (tarjeta rechazada) o `4000 0000 0000 9995` (fondos insuficientes).
+    Stripe muestra el rechazo en su página y deja intentar con otra tarjeta; el pedido queda «Pendiente de pago»
+    hasta que se paga con una tarjeta aprobada.
 - **Yape o Plin:** cualquier código de 4 a 30 letras o números; el administrador lo aprueba o rechaza en
   _Panel › Pedidos_.
 
