@@ -11,10 +11,12 @@ import { IconoCarrito, IconoMas, IconoMenos } from './iconos';
 export function BotonAgregarCarrito({
   producto,
   conCantidad = false,
+  compacto = false,
   tamano = 'md',
 }: {
   producto: ProductoResumen;
   conCantidad?: boolean;
+  compacto?: boolean;
   tamano?: 'sm' | 'md' | 'lg';
 }) {
   const { agregar, items, cargado } = useCarrito();
@@ -73,10 +75,10 @@ export function BotonAgregarCarrito({
         ) : null}
         <Button tamano={tamano} onClick={alAgregar} disabled={!cargado || maximo <= 0} className="flex-1">
           <IconoCarrito className="size-4.5" />
-          {maximo <= 0 && cargado ? 'Máximo en el carrito' : 'Agregar al carrito'}
+          {maximo <= 0 && cargado ? 'Máximo en el carrito' : compacto ? 'Agregar' : 'Agregar al carrito'}
         </Button>
       </div>
-      <p className="min-h-5 text-xs" aria-live="polite">
+      <p className="text-xs empty:hidden" aria-live="polite">
         {mensaje ? (
           <span className={mensaje.ok ? 'text-exito-700' : 'text-peligro-600'}>
             {mensaje.texto}

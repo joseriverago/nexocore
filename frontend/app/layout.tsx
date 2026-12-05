@@ -25,11 +25,11 @@ export const metadata: Metadata = {
   description:
     'Tienda virtual de tecnología en Lima: procesadores, tarjetas gráficas, memorias, laptops, monitores y periféricos. Paga con tarjeta, Yape, Plin o contra entrega.',
   applicationName: 'NexoCore',
-  icons: { icon: '/icono.svg' },
+  icons: { icon: '/marca/icono.png' },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#2541D9',
+  themeColor: '#143BD4',
 };
 
 /** RootLayout: Navbar, Footer y CartProvider compartidos por todas las páginas. */

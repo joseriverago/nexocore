@@ -29,7 +29,7 @@ export function SelectorOrden({ orden, texto, categoria }: { orden: string; text
         disabled={pendiente}
         className="h-11 rounded-xl border border-borde bg-white px-3 text-sm font-medium text-tinta focus:border-marca-500 focus:ring-3 focus:ring-marca-100 focus:outline-none disabled:opacity-60"
       >
-        <option value="">Relevancia</option>
+        <option value="">Destacados</option>
         <option value="precio_asc">Precio: menor a mayor</option>
         <option value="precio_desc">Precio: mayor a menor</option>
         <option value="recientes">Más recientes</option>

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useCarrito } from '@/context/CartProvider';
 import type { UsuarioSesion } from '@/lib/tipos';
 import { BotonCerrarSesion } from './BotonCerrarSesion';
@@ -35,6 +35,7 @@ function ContadorCarrito() {
 
 function Buscador({ alBuscar }: { alBuscar?: () => void }) {
   const router = useRouter();
+  const id = useId();
   const [texto, setTexto] = useState('');
   return (
     <form
@@ -47,11 +48,11 @@ function Buscador({ alBuscar }: { alBuscar?: () => void }) {
       }}
       className="relative w-full"
     >
-      <label htmlFor="buscar-navbar" className="sr-only">
+      <label htmlFor={id} className="sr-only">
         Buscar productos
       </label>
       <input
-        id="buscar-navbar"
+        id={id}
         type="search"
         value={texto}
         onChange={(e) => setTexto(e.target.value)}
@@ -79,34 +80,24 @@ export function NavbarCliente({ usuario }: { usuario: UsuarioSesion | null }) {
     : null;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-borde bg-white/90 backdrop-blur print:hidden">
+    <header className="sticky top-0 z-40 border-b border-borde bg-white print:hidden">
       <div className="mx-auto flex h-16 max-w-tienda items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Logo />
-        <nav aria-label="Principal" className="ml-4 hidden items-center gap-1 lg:flex">
-          {ENLACES.map((e) => (
-            <Link
-              key={e.href}
-              href={e.href}
-              className={`rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
-                ruta.startsWith(e.href) ? 'bg-marca-50 text-marca-700' : 'text-tinta-suave hover:text-marca-700'
-              }`}
-            >
+        <Link href="/productos" className="hidden items-center gap-2 rounded-lg bg-marca-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-marca-700 lg:flex">
+          <IconoMenu className="size-4" /> Catálogo
+        </Link>
+        <div className="ml-auto hidden min-w-28 flex-1 md:block">
+          <Buscador />
+        </div>
+        <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
+          {ENLACES.slice(1).map((e) => (
+            <Link key={e.href} href={e.href}
+              className={`rounded-lg px-2 py-2 text-sm font-medium whitespace-nowrap hover:text-marca-700 ${ruta.startsWith(e.href) ? 'bg-marca-50 text-marca-700' : 'text-tinta-suave'}`}>
               {e.texto}
             </Link>
           ))}
         </nav>
-        {/* Entre lg y xl el menú ocupa el espacio del buscador: ahí basta un ícono que lleva al buscador del catálogo. */}
-        <div className="ml-auto hidden max-w-sm flex-1 md:block lg:hidden xl:block">
-          <Buscador />
-        </div>
-        <div className="ml-auto flex items-center gap-1 md:ml-2 lg:ml-auto xl:ml-2">
-          <Link
-            href="/productos"
-            className="hidden size-11 place-items-center rounded-xl text-tinta-suave hover:bg-marca-50 hover:text-marca-700 lg:grid xl:hidden"
-            aria-label="Buscar productos"
-          >
-            <IconoBuscar />
-          </Link>
+        <div className="ml-auto flex shrink-0 items-center gap-1 md:ml-0">
           <div className="hidden items-center gap-1 lg:flex">
             {usuario && enlaceCuenta ? (
               <>
