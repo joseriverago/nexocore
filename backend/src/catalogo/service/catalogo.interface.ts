@@ -22,4 +22,6 @@ export interface ICatalogo {
   registrarProducto(datos: DatosProducto, vendedorId: string | null): Promise<ProductoDisponible>;
   actualizarProducto(id: string, datos: Partial<DatosProducto>, vendedorId: string | null): Promise<ProductoDisponible>;
   listarCategorias(): Promise<Categoria[]>;
+  /** Arma el texto de búsqueda de los productos que aún no lo tienen; devuelve cuántos completó. */
+  completarTextosDeBusqueda(): Promise<number>;
 }

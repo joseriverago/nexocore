@@ -33,8 +33,8 @@ export class FiltroProductosDto {
   categoria?: string;
 
   @IsOptional()
-  @IsIn(['precio_asc', 'precio_desc', 'recientes'], { message: 'Orden no válido' })
-  orden?: 'precio_asc' | 'precio_desc' | 'recientes';
+  @IsIn(['relevancia', 'precio_asc', 'precio_desc', 'recientes'], { message: 'Orden no válido' })
+  orden?: 'relevancia' | 'precio_asc' | 'precio_desc' | 'recientes';
 
   @IsOptional()
   @Transform(({ value }) => value === true || value === 'true' || value === '1')
@@ -188,6 +188,8 @@ export function aResumenDto({ producto, stock, vendedor }: ProductoDisponible) {
     stock,
     disponible: producto.esPublicable() && stock > 0,
     vendedor: { id: producto.vendedorId, nombre: vendedor },
+    // Solo cuando se busca un texto: 1 = todas las palabras aparecen tal cual.
+    ...(producto.relevancia !== undefined ? { relevancia: producto.relevancia } : {}),
   };
 }
 

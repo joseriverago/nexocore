@@ -20,6 +20,10 @@ se abra después puede tardar cerca de un minuto en cargar.
   Caja, Logística y Cuentas), cada uno con capas Controller, Service, Repository y Entity. Se despliega en Render.
 - **Pagos:** tarjeta con Stripe Checkout en modo de prueba, Yape o Plin simulados (el administrador verifica
   el código de operación) y pago contra entrega.
+- **Búsqueda de productos:** aproximada, con la extensión `pg_trgm` de PostgreSQL. Compara cada palabra por
+  trigramas con el nombre, la categoría, el vendedor, las especificaciones y la descripción, así que tolera
+  errores de escritura («logitec» encuentra Logitech) y no importa el orden de las palabras. Muestra los productos
+  con al menos 30 % de similitud, del más al menos relevante, y usa un índice GIN.
 
 ## Estructura
 
@@ -57,7 +61,8 @@ cp .env.example .env.local
 
 Crea una base de datos vacía llamada `nexocore` en tu PostgreSQL local y pon su URL en `DATABASE_URL`.
 No hace falta correr scripts: al iniciar con la base vacía, la API ejecuta `base-datos/esquema.sql` y carga
-los datos de demostración.
+los datos de demostración. En cada inicio activa también la extensión `pg_trgm` y crea el índice de la búsqueda
+(`pg_trgm` viene con PostgreSQL; si no se puede activar, la búsqueda pide que aparezcan todas las palabras).
 
 ## Ejecución local
 

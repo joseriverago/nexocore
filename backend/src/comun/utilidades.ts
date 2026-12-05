@@ -20,6 +20,25 @@ export function normalizar(texto: string): string {
     .trim();
 }
 
+// Palabras que no ayudan a encontrar un producto («tarjeta de video» busca «tarjeta» y «video»).
+const PALABRAS_VACIAS = new Set([
+  'a', 'al', 'con', 'de', 'del', 'e', 'el', 'en', 'la', 'las', 'lo', 'los', 'mi', 'o', 'para', 'por', 'que', 'sin',
+  'su', 'tu', 'u', 'un', 'una', 'unas', 'unos', 'y',
+]);
+
+/**
+ * Separa lo que escribió el cliente en palabras normalizadas, sin repetidas ni palabras vacías:
+ * «Tarjeta de video RTX 4060» → ["tarjeta", "video", "rtx", "4060"]. Como máximo 8 palabras.
+ * Si no queda ninguna («%%%», «de la»), no hay nada que buscar.
+ */
+export function palabrasDeBusqueda(texto: string): string[] {
+  const palabras = normalizar(texto)
+    .split(/\s+/)
+    .map((p) => p.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ''))
+    .filter((p) => p && !PALABRAS_VACIAS.has(p));
+  return [...new Set(palabras)].slice(0, 8);
+}
+
 /** Convierte un nombre en un fragmento de URL: «Tarjeta RTX 4060» → «tarjeta-rtx-4060». */
 export function aSlug(texto: string): string {
   return normalizar(texto)

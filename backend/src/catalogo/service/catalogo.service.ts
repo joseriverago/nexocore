@@ -57,9 +57,11 @@ export class CatalogoService implements ICatalogo {
       // Solo la tienda decide qué productos se destacan en el inicio.
       producto.destacado = vendedorId === null ? (datos.destacado ?? false) : false;
       producto.actualizar(datos);
+      const vendedor = await this.nombreVendedor(vendedorId);
+      producto.indexarBusqueda(vendedor);
       const guardado = await this.productos.guardar(producto);
       await this.logistica.establecerStock(guardado.id, datos.stock);
-      return { producto: guardado, stock: datos.stock, vendedor: await this.nombreVendedor(vendedorId) };
+      return { producto: guardado, stock: datos.stock, vendedor };
     });
   }
 
@@ -80,13 +82,24 @@ export class CatalogoService implements ICatalogo {
       const especificaciones =
         datos.especificaciones ?? (producto.especificaciones ?? []).map((e) => ({ nombre: e.nombre, valor: e.valor }));
       producto.actualizar({ ...datos, especificaciones });
+      const vendedor = await this.nombreVendedor(producto.vendedorId);
+      producto.indexarBusqueda(vendedor);
       const guardado = await this.productos.guardar(producto);
       if (datos.stock !== undefined) {
         await this.logistica.establecerStock(guardado.id, datos.stock);
       }
       const stock = datos.stock ?? (await this.logistica.consultarStock([guardado.id])).get(guardado.id) ?? 0;
-      return { producto: guardado, stock, vendedor: await this.nombreVendedor(producto.vendedorId) };
+      return { producto: guardado, stock, vendedor };
     });
+  }
+
+  async completarTextosDeBusqueda(): Promise<number> {
+    const pendientes = await this.productos.sinTextoDeBusqueda();
+    for (const producto of pendientes) {
+      producto.indexarBusqueda(await this.nombreVendedor(producto.vendedorId));
+      await this.productos.guardarTextoDeBusqueda(producto.id, producto.busqueda);
+    }
+    return pendientes.length;
   }
 
   listarCategorias(): Promise<Categoria[]> {

@@ -1,5 +1,5 @@
 import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
-import { decimal } from '../../comun/utilidades';
+import { decimal, normalizar } from '../../comun/utilidades';
 import { Categoria } from './categoria.entity';
 import { Especificacion } from './especificacion.entity';
 
@@ -49,6 +49,16 @@ export class Producto {
   @CreateDateColumn({ name: 'creado_en', type: 'timestamptz' })
   creadoEn: Date;
 
+  /**
+   * Todo lo que se puede buscar del producto, en minúsculas y sin tildes: nombre, categoría,
+   * vendedor, especificaciones y descripción. Lo indexa un índice GIN de trigramas (pg_trgm).
+   */
+  @Column({ type: 'text', default: '' })
+  busqueda: string;
+
+  /** Relevancia (0 a 1) frente al texto buscado. Solo la calcula la búsqueda; no se guarda. */
+  relevancia?: number;
+
   @ManyToOne(() => Categoria, (categoria) => categoria.productos, { nullable: false })
   @JoinColumn({ name: 'categoria_id' })
   categoria: Categoria;
@@ -63,6 +73,18 @@ export class Producto {
 
   perteneceA(vendedorId: string | null): boolean {
     return this.vendedorId === vendedorId;
+  }
+
+  /** Arma el texto de búsqueda. Necesita la categoría y las especificaciones cargadas. */
+  indexarBusqueda(vendedor: string): void {
+    const partes = [
+      this.nombre,
+      this.categoria?.nombre ?? '',
+      vendedor,
+      ...(this.especificaciones ?? []).map((e) => `${e.nombre} ${e.valor}`),
+      this.descripcion,
+    ];
+    this.busqueda = normalizar(partes.join(' ')).replace(/\s+/g, ' ');
   }
 
   /** Aplica solo los datos recibidos; lo que no llega se conserva. */
