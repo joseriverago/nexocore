@@ -181,6 +181,7 @@ export function aResumenDto({ producto, stock, vendedor }: ProductoDisponible) {
     nombre: producto.nombre,
     precio: producto.precio,
     imagenUrl: producto.imagenUrl,
+    caracteristicas: (producto.especificaciones ?? []).slice(0, 2).map(({ nombre, valor }) => ({ nombre, valor })),
     destacado: producto.destacado,
     activo: producto.activo,
     categoria: { id: producto.categoria.id, nombre: producto.categoria.nombre, slug: producto.categoria.slug },

@@ -46,7 +46,7 @@ export class ProductoRepository implements IProductoRepository {
     // El listado público solo muestra productos activos. Con ids (carrito e inventario) también
     // vuelven los inactivos, marcados como no disponibles, para avisar en vez de desaparecerlos.
     if (!filtro.ids) {
-      consulta.where('p.activo = true');
+      consulta.leftJoinAndSelect('p.especificaciones', 'e').where('p.activo = true');
     }
 
     const texto = filtro.texto ? normalizar(filtro.texto) : '';
@@ -76,6 +76,7 @@ export class ProductoRepository implements IProductoRepository {
       default:
         consulta.orderBy('p.destacado', 'DESC').addOrderBy('p.creadoEn', 'DESC').addOrderBy('p.nombre', 'ASC');
     }
+    if (!filtro.ids) consulta.addOrderBy('e.nombre', 'ASC');
     return consulta.getMany();
   }
 

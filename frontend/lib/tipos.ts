@@ -20,6 +20,7 @@ export interface ProductoResumen {
   nombre: string;
   precio: number;
   imagenUrl: string;
+  caracteristicas?: Array<{ nombre: string; valor: string }>;
   destacado: boolean;
   activo: boolean;
   categoria: Categoria;
