@@ -7,7 +7,7 @@ periféricos en Lima, junto con vendedores verificados, en una sola compra.
 |---|---|
 | **Tienda pública** | _Se completa al desplegar en Vercel_ |
 | **API pública** | _Se completa al desplegar en Render_ |
-| **Repositorio** | _Se completa al publicar en GitHub_ |
+| **Repositorio** | https://github.com/joseriverago/nexocore |
 
 ## Tecnologías
 
