@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BotonEnlace } from '@/components/Button';
+import { CarruselPortada, type DiapositivaPortada } from '@/components/CarruselPortada';
 import { IconoBilletera, IconoCamion, IconoChip, IconoFlecha, IconoEscudo } from '@/components/iconos';
 import { ProductCard } from '@/components/ProductCard';
 import { EstadoVacio } from '@/components/ui';
@@ -19,12 +20,22 @@ const CATEGORIAS_CON_FOTO = new Set([
 
 export const dynamic = 'force-dynamic';
 
+const PORTADAS: DiapositivaPortada[] = [
+  { slug: 'asus-dual-geforce-rtx-4070-super-12-gb', nombre: 'ASUS Dual GeForce RTX 4070 Super', imagen: '/marca/portada.webp' },
+  { slug: 'lenovo-loq-15-ryzen-7-rtx-4060', nombre: 'Lenovo LOQ 15', imagen: '/marca/lenovo-loq.webp' },
+  { slug: 'samsung-990-evo-1-tb-nvme', nombre: 'Samsung 990 EVO de 1 TB', imagen: '/marca/samsung-990-evo.webp' },
+  { slug: 'audifonos-hyperx-cloud-iii', nombre: 'HyperX Cloud III', imagen: '/marca/hyperx-cloud-iii.webp' },
+];
+
 /** InicioPage: presentación, categorías y productos destacados (HU-01). */
 export default async function InicioPage() {
-  const [categorias, destacados] = await Promise.all([
+  const [categorias, productos] = await Promise.all([
     api.get<Categoria[]>('/categorias'),
-    api.get<ProductoResumen[]>('/productos?destacados=true'),
+    api.get<ProductoResumen[]>('/productos'),
   ]);
+  const destacados = productos.filter((p) => p.destacado);
+  const disponibles = new Set(productos.filter((p) => p.disponible).map((p) => p.slug));
+  const diapositivas = PORTADAS.filter((p) => disponibles.has(p.slug));
 
   return (
     <>
@@ -38,16 +49,19 @@ export default async function InicioPage() {
               Explorar catálogo <IconoFlecha className="size-4" />
             </BotonEnlace>
           </div>
-          <div className="relative min-h-40 sm:min-h-52">
-            <img src="/marca/portada.webp" alt="" fetchPriority="high"
-              className="absolute inset-0 size-full object-cover object-center" />
-            <div aria-hidden className="absolute inset-0 bg-linear-to-b from-[#050e26] via-transparent to-transparent md:bg-linear-to-r" />
-          </div>
+          {diapositivas.length ? (
+            <CarruselPortada diapositivas={diapositivas} />
+          ) : (
+            <div aria-hidden className="relative min-h-40 overflow-hidden sm:min-h-52">
+              <img src="/marca/portada.webp" alt="" className="absolute inset-0 size-full object-cover" />
+              <div className="absolute inset-0 bg-linear-to-b from-[#050e26] via-transparent to-transparent md:bg-linear-to-r" />
+            </div>
+          )}
         </div>
       </section>
       <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 border-b border-borde bg-white px-4 py-4 text-sm font-semibold sm:gap-x-16">
         <li className="flex items-center gap-2"><IconoCamion className="size-5 text-marca-600" />Envíos en Lima</li>
-        <li className="flex items-center gap-2"><IconoBilletera className="size-5 text-marca-600" />Yape y Plin</li>
+        <li className="flex items-center gap-2"><IconoBilletera className="size-5 text-marca-600" />Tarjeta, Yape o Plin</li>
         <li className="flex items-center gap-2"><IconoEscudo className="size-5 text-marca-600" />Vendedores verificados</li>
       </ul>
 
