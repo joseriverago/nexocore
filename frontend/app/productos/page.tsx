@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { BotonEnlace } from '@/components/Button';
 import { IconoBuscar, IconoChip } from '@/components/iconos';
 import { FilaProducto } from '@/components/ProductCard';
-import { EstadoVacio } from '@/components/ui';
+import { Aviso, EstadoVacio } from '@/components/ui';
 import { api, consulta } from '@/lib/api-client';
 import type { Categoria, ProductoResumen } from '@/lib/tipos';
 import { SelectorOrden } from './SelectorOrden';
@@ -28,7 +28,10 @@ export async function generateMetadata({ searchParams }: { searchParams: Paramet
   };
 }
 
-/** CatalogoPage: búsqueda, filtro por categoría y orden por precio combinables (HU-02, HU-03, HU-04, HU-28). */
+/**
+ * CatalogoPage: búsqueda, filtro por categoría y orden por precio combinables (HU-02, HU-03, HU-04, HU-28).
+ * La búsqueda es aproximada: la API devuelve los productos parecidos, del más al menos relevante.
+ */
 export default async function CatalogoPage({ searchParams }: { searchParams: Parametros }) {
   const { texto, categoria, orden } = limpiar(await searchParams);
   const [categorias, productos] = await Promise.all([
@@ -37,6 +40,8 @@ export default async function CatalogoPage({ searchParams }: { searchParams: Par
   ]);
   const categoriaActual = categorias.find((c) => c.slug === categoria);
   const hayFiltros = Boolean(texto || categoria);
+  // Ningún producto tiene todas las palabras tal cual: se muestran los más parecidos.
+  const soloParecidos = Boolean(texto) && productos.length > 0 && productos.every((p) => (p.relevancia ?? 1) < 1);
 
   const enlace = (cambios: Partial<{ texto: string; categoria: string; orden: string }>) => {
     const valores = { texto, categoria, orden, ...cambios };
@@ -124,6 +129,12 @@ export default async function CatalogoPage({ searchParams }: { searchParams: Par
                 Ver todos los productos
               </Link>
             </div>
+          ) : null}
+
+          {soloParecidos ? (
+            <Aviso tono="info" className="mt-4">
+              No encontramos «{texto}» tal cual. Te mostramos los productos más parecidos, del más al menos relevante.
+            </Aviso>
           ) : null}
 
           <div className="mt-6">

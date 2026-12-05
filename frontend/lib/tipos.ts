@@ -28,6 +28,8 @@ export interface ProductoResumen {
   disponible: boolean;
   /** id null: producto de la tienda NexoCore. */
   vendedor: { id: string | null; nombre: string };
+  /** Solo al buscar un texto: de 0,3 a 1; 1 = todas las palabras aparecen tal cual. */
+  relevancia?: number;
 }
 
 export interface ProductoDetalle extends ProductoResumen {
